@@ -1,0 +1,139 @@
+{
+  "nav": {
+    "home": "Home",
+    "about": "About",
+    "poles": "Our Poles",
+    "parcours": "Journey",
+    "projects": "Projects",
+    "opportunities": "Opportunities",
+    "weekly": "WEEKLY",
+    "contact": "Contact",
+    "submit": "Submit a project",
+    "partner": "Become a partner",
+    "dashboard": "Dashboard",
+    "login": "Login",
+    "logout": "Logout"
+  },
+  "common": {
+    "whatsapp": "Write to us on WhatsApp",
+    "loading": "Loading...",
+    "submit": "Send",
+    "cancel": "Cancel",
+    "save": "Save",
+    "back": "Back",
+    "search": "Search",
+    "filter": "Filter",
+    "all": "All"
+  },
+  "home": {
+    "slogan": "Connecting Ideas to Opportunities",
+    "title": "INNOVA BRIDGE",
+    "hero": "INNOVA BRIDGE welcomes, analyzes, supports and connects idea holders, inventors, entrepreneurs, companies, investors and institutions in Abéché (Chad).",
+    "poles": "Our 6 activity poles",
+    "vision": "Vision",
+    "mission": "Mission",
+    "visionText": "To become a reference in Africa in talent valorization and opportunity creation.",
+    "missionText": "To identify, welcome, valorize and support project holders, and facilitate their access to skills, resources, partners and funding opportunities.",
+    "cta": "Do you have an idea?",
+    "ctaText": "Submit it in under 3 minutes. Registration, reception and orientation are free.",
+    "weekly": "Next INNOVA BRIDGE WEEKLY",
+    "weeklyText": "Saturday January 16, 2027 — from 3:00 PM to 5:15 PM.",
+    "register": "Register quickly"
+  },
+  "status": {
+    "RECEIVED": "Received",
+    "EVALUATION": "Under evaluation",
+    "ORIENTED": "Oriented",
+    "ACCOMPANIED": "Supported",
+    "INTRODUCED": "Introduced",
+    "PRESENTED": "Presented",
+    "FOLLOWUP": "Follow-up",
+    "CLOSED": "Closed"
+  },
+  "auth": {
+    "login": "Login",
+    "register": "Register",
+    "email": "Email",
+    "password": "Password",
+    "name": "Full name",
+    "phone": "Phone / WhatsApp",
+    "forgot": "Forgot password?",
+    "noAccount": "No account yet?",
+    "hasAccount": "Already have an account?",
+    "verifyEmail": "Check your email to activate your account."
+  },
+  "dashboard": {
+    "title": "Dashboard",
+    "myProjects": "My projects",
+    "noProjects": "No projects yet.",
+    "submitNew": "Submit a new project",
+    "progress": "Progress",
+    "pole": "Assigned pole",
+    "messages": "Team messages"
+  },
+  "catalog": {
+    "title": "Project catalog",
+    "domain": "Domain",
+    "stage": "Stage",
+    "search": "Search projects",
+    "noResults": "No projects found.",
+    "interest": "Express interest",
+    "idea": "Idea",
+    "prototype": "Prototype",
+    "inProgress": "In progress"
+  },
+  "opportunities": {
+    "title": "Opportunities",
+    "deadline": "Deadline",
+    "apply": "Apply",
+    "noResults": "No opportunities available."
+  },
+  "partner": {
+    "title": "Partner space",
+    "orgName": "Organization name",
+    "orgType": "Organization type",
+    "domains": "Domains of interest",
+    "pending": "Pending validation by the administration.",
+    "requestIntro": "Request an introduction",
+    "reason": "Reason for request"
+  },
+  "admin": {
+    "title": "Administration",
+    "projects": "Projects",
+    "weekly": "WEEKLY",
+    "messages": "Messages",
+    "partners": "Partners",
+    "opportunities": "Opportunities",
+    "kpi": "KPI Indicators",
+    "audit": "Audit log",
+    "validate": "Validate",
+    "reject": "Reject",
+    "publish": "Publish",
+    "unpublish": "Unpublish"
+  },
+  "kpi": {
+    "title": "KPI Indicators",
+    "received": "Projects received",
+    "inProgress": "Projects in progress / supported",
+    "events": "WEEKLY events organized",
+    "participants": "Registered participants",
+    "present": "Present participants",
+    "activePartners": "Active partners",
+    "introductions": "Introductions completed",
+    "partnerships": "Partnerships concluded",
+    "funded": "Funded projects",
+    "jobs": "Jobs created",
+    "manual": "Manual entry"
+  },
+  "audit": {
+    "title": "Audit log",
+    "action": "Action",
+    "entity": "Entity",
+    "user": "User",
+    "date": "Date",
+    "filter": "Filter by type"
+  },
+  "footer": {
+    "rights": "All rights reserved."
+  }
+}

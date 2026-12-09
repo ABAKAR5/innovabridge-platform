@@ -1,0 +1,139 @@
+{
+  "nav": {
+    "home": "Accueil",
+    "about": "À propos",
+    "poles": "Nos Pôles",
+    "parcours": "Parcours",
+    "projects": "Projets",
+    "opportunities": "Opportunités",
+    "weekly": "WEEKLY",
+    "contact": "Contact",
+    "submit": "Soumettre un projet",
+    "partner": "Devenir partenaire",
+    "dashboard": "Tableau de bord",
+    "login": "Connexion",
+    "logout": "Déconnexion"
+  },
+  "common": {
+    "whatsapp": "Nous écrire sur WhatsApp",
+    "loading": "Chargement...",
+    "submit": "Envoyer",
+    "cancel": "Annuler",
+    "save": "Enregistrer",
+    "back": "Retour",
+    "search": "Rechercher",
+    "filter": "Filtrer",
+    "all": "Tous"
+  },
+  "home": {
+    "slogan": "Connecting Ideas to Opportunities",
+    "title": "INNOVA BRIDGE",
+    "hero": "INNOVA BRIDGE accueille, analyse, accompagne et met en relation des porteurs d'idées, inventeurs, entrepreneurs, entreprises, investisseurs et institutions à Abéché (Tchad).",
+    "poles": "Nos 6 pôles d'activité",
+    "vision": "Vision",
+    "mission": "Mission",
+    "visionText": "Devenir une référence en Afrique dans la valorisation des talents et la création d'opportunités.",
+    "missionText": "Identifier, accueillir, valoriser et accompagner les porteurs de projets, et faciliter leur accès aux compétences, aux ressources, aux .",
+    "cta": "Vous avez une idée ?",
+    "ctaText": "Soumettez-la en moins de 3 minutes. Inscription, réception et orientation sont gratuits.",
+    "weekly": "Prochain INNOVA BRIDGE WEEKLY",
+    "weeklyText": "Samedi 16 janvier 2027 — de 15 h 00 à 17 h 15.",
+    "register": "S'inscrire rapidement"
+  },
+  "status": {
+    "RECEIVED": "Reçu",
+    "EVALUATION": "En évaluation",
+    "ORIENTED": "Orienté",
+    "ACCOMPANIED": "En accompagnement",
+    "INTRODUCED": "Mis en relation",
+    "PRESENTED": "Présenté",
+    "FOLLOWUP": "Suivi",
+    "CLOSED": "Clos"
+  },
+  "auth": {
+    "login": "Connexion",
+    "register": "Inscription",
+    "email": "E-mail",
+    "password": "Mot de passe",
+    "name": "Nom complet",
+    "phone": "Téléphone / WhatsApp",
+    "forgot": "Mot de passe oublié ?",
+    "noAccount": "Pas encore de compte ?",
+    "hasAccount": "Déjà un compte ?",
+    "verifyEmail": "Vérifiez votre e-mail pour activer votre compte."
+  },
+  "dashboard": {
+    "title": "Tableau de bord",
+    "myProjects": "Mes projets",
+    "noProjects": "Aucun projet pour le moment.",
+    "submitNew": "Soumettre un nouveau projet",
+    "progress": "Progression",
+    "pole": "Pôle attribué",
+    "messages": "Messages de l'équipe"
+  },
+  "catalog": {
+    "title": "Catalogue des projets",
+    "domain": "Domaine",
+    "stage": "Stade",
+    "search": "Rechercher un projet",
+    "noResults": "Aucun projet trouvé.",
+    "interest": "Exprimer mon intérêt",
+    "idea": "Idée",
+    "prototype": "Prototype",
+    "inProgress": "Activité en cours"
+  },
+  "opportunities": {
+    "title": "Opportunités",
+    "deadline": "Date limite",
+    "apply": "Postuler",
+    "noResults": "Aucune opportunité disponible."
+  },
+  "partner": {
+    "title": "Espace partenaire",
+    "orgName": "Nom de l'organisation",
+    "orgType": "Type d'organisation",
+    "domains": "Domaines d'intérêt",
+    "pending": "En attente de validation par l'administration.",
+    "requestIntro": "Demander une mise en relation",
+    "reason": "Motif de la demande"
+  },
+  "admin": {
+    "title": "Administration",
+    "projects": "Projets",
+    "weekly": "WEEKLY",
+    "messages": "Messages",
+    "partners": "Partenaires",
+    "opportunities": "Opportunités",
+    "kpi": "Indicateurs KPI",
+    "audit": "Journal d'audit",
+    "validate": "Valider",
+    "reject": "Rejeter",
+    "publish": "Publier",
+    "unpublish": "Dépublier"
+  },
+  "kpi": {
+    "title": "Indicateurs KPI",
+    "received": "Projets reçus",
+    "inProgress": "Projets en cours / accompagnés",
+    "events": "Événements WEEKLY organisés",
+    "participants": "Participants inscrits",
+    "present": "Participants présents",
+    "activePartners": "Partenaires actifs",
+    "introductions": "Mises en relation réalisées",
+    "partnerships": "Partenariats conclus",
+    "funded": "Projets financés",
+    "jobs": "Emplois générés",
+    "manual": "Saisie manuelle"
+  },
+  "audit": {
+    "title": "Journal d'audit",
+    "action": "Action",
+    "entity": "Entité",
+    "user": "Utilisateur",
+    "date": "Date",
+    "filter": "Filtrer par type"
+  },
+  "footer": {
+    "rights": "Tous droits réservés."
+  }
+}
