@@ -1,4 +1,3 @@
-<<<<<<< HEAD
 # INNOVA BRIDGE - Plateforme web
 
 Plateforme officielle d'INNOVA BRIDGE, Abéché (Tchad). Slogan : « Connecting Ideas to Opportunities ».
