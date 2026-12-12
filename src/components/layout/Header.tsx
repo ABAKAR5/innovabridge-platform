@@ -31,7 +31,7 @@ export default function Header() {
           <Link href="/" className="flex items-center gap-2 shrink-0" aria-label="INNOVA BRIDGE accueil">
             <Image
               src="/logo/logo-icon.webp"
-              alt="Icône INNOVA BRIDGE — pont et Afrique"
+              alt="Icône INNOVA BRIDGE - pont et Afrique"
               width={538}
               height={382}
               priority

@@ -222,7 +222,7 @@ export default function ParcoursPage() {
 
         <div className="mt-12 flex flex-col items-start justify-between gap-5 rounded-2xl bg-brand-deep p-7 text-white sm:flex-row sm:items-center">
           <div>
-            <h2 className="font-heading text-xl font-bold">Prêt à franchir la première étape ?</h2>
+            <h2 className="font-heading text-xl font-bold" style={{ color: "white" }}>Prêt à franchir la première étape ?</h2>
             <p className="mt-1 text-sm text-white/60">Le formulaire prend environ trois minutes. Aucun engagement.</p>
           </div>
           <Link

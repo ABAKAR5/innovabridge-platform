@@ -5,6 +5,7 @@ import { prisma } from "@/lib/prisma";
 import ProjectPrivacyForm from "@/components/forms/ProjectPrivacyForm";
 import ProjectStatusProgress from "@/components/dashboard/ProjectStatusProgress";
 import VisibilityBadge from "@/components/dashboard/VisibilityBadge";
+import AttachmentList from "@/components/projects/AttachmentList";
 import { NavIcon } from "@/components/connected/NavIcon";
 import {
   STAGE_LABELS,
@@ -28,7 +29,11 @@ export default async function FounderProjectPage({
   const { id } = await params;
   const project = await prisma.project.findUnique({
     where: { id },
-    include: { fields: true, consents: true },
+    include: {
+      fields: true,
+      consents: true,
+      attachments: { orderBy: { createdAt: "asc" } },
+    },
   });
 
   if (!project || project.ownerId !== user.id) notFound();
@@ -81,6 +86,19 @@ export default async function FounderProjectPage({
 
       <section className="rounded-2xl border border-slate-200/80 bg-white p-5 shadow-sm sm:p-6">
         <ProjectPrivacyForm project={project} />
+      </section>
+
+      <section className="rounded-2xl border border-slate-200/80 bg-white p-5 shadow-sm sm:p-6">
+        <h2 className="font-heading text-lg font-bold text-brand-deep">Mes documents</h2>
+        <p className="mt-1 text-sm text-slate-500">
+          Les fichiers que vous avez joints à votre projet. Ils restent privés et ne sont visibles
+          que par vous et l&apos;équipe INNOVA BRIDGE.
+        </p>
+        <AttachmentList
+          projectId={project.id}
+          attachments={project.attachments}
+          emptyLabel="Aucun document joint pour ce projet."
+        />
       </section>
 
       <div className="flex items-start gap-3 rounded-xl border border-brand-turquoise/20 bg-brand-turquoise/5 p-4">

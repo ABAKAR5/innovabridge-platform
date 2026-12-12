@@ -4,7 +4,7 @@ export default function MentionsPage() {
       <h1 className="text-2xl font-heading font-bold mb-4">Mentions légales</h1>
       <p className="text-brand-deep/80 text-sm">[À compléter par la direction]</p>
       <p className="text-brand-deep/80 text-sm mt-4">
-        INNOVA BRIDGE — Abéché, Tchad. Contact : contact@innovabridge.org.
+        INNOVA BRIDGE - Abéché, Tchad. Contact : contact@innovabridge.org.
       </p>
     </div>
   );

@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 
 const domains = ["Numérique", "Agriculture", "Santé", "Éducation", "Énergie", "Commerce", "Autre"];
 const stages = [
@@ -22,11 +23,15 @@ export default function ProjectSubmitForm() {
   const [status, setStatus] = useState<"idle" | "loading" | "success" | "error">("idle");
   const [message, setMessage] = useState("");
   const [files, setFiles] = useState<File[]>([]);
+  const [activationUrl, setActivationUrl] = useState("");
 
   async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
     const form = e.currentTarget;
     const fd = new FormData(form);
+    // The native input already contributes its files; re-append the state list once
+    // so the request never carries duplicate copies of the same document.
+    fd.delete("files");
     files.forEach((f) => fd.append("files", f));
 
     // consent checks
@@ -44,6 +49,7 @@ export default function ProjectSubmitForm() {
       if (!res.ok) throw new Error(json.error || "Erreur");
       setStatus("success");
       setMessage("Projet soumis avec succès. Nous vous recontacterons.");
+      setActivationUrl(json.activationUrl || "");
       form.reset();
       setFiles([]);
     } catch (err) {
@@ -65,6 +71,46 @@ export default function ProjectSubmitForm() {
         <p className="mt-1 max-w-sm text-xs text-green-700/70">
           Vous recevrez une réponse. Aucun financement n'est garanti à ce stade.
         </p>
+
+        <div className="mt-5 w-full max-w-md rounded-xl border border-green-200 bg-white p-4 text-left">
+          <p className="text-sm font-bold text-green-900">Suivez votre projet dans votre espace</p>
+          <p className="mt-1 text-xs leading-relaxed text-green-800/80">
+            {activationUrl
+              ? "Un compte porteur a été créé avec votre e-mail. Définissez votre mot de passe pour accéder à votre tableau de bord, suivre l'avancement et consulter vos documents."
+              : "Un compte existe déjà avec cet e-mail. Connectez-vous pour retrouver votre projet dans votre espace porteur."}
+          </p>
+          <div className="mt-3 flex flex-wrap gap-2">
+            {activationUrl ? (
+              <Link
+                href={activationUrl}
+                className="inline-flex items-center gap-2 rounded-full bg-brand-deep px-4 py-2 text-xs font-bold text-white transition hover:bg-brand-turquoise"
+              >
+                Activer mon compte
+              </Link>
+            ) : (
+              <Link
+                href="/connexion"
+                className="inline-flex items-center gap-2 rounded-full bg-brand-deep px-4 py-2 text-xs font-bold text-white transition hover:bg-brand-turquoise"
+              >
+                Aller à la connexion
+              </Link>
+            )}
+            {activationUrl && (
+              <Link
+                href="/connexion"
+                className="inline-flex items-center gap-2 rounded-full border border-green-300 px-4 py-2 text-xs font-semibold text-green-800 transition hover:bg-green-100"
+              >
+                J&apos;ai déjà un mot de passe
+              </Link>
+            )}
+          </div>
+          {activationUrl && (
+            <p className="mt-2 break-all text-[11px] text-slate-400">
+              Lien d&apos;activation affiché une seule fois : {activationUrl}
+            </p>
+          )}
+        </div>
+
         <button
           type="button"
           onClick={() => setStatus("idle")}

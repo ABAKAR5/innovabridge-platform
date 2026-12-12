@@ -139,11 +139,11 @@ export default function ConnectedShell({
             <Link
               href={homeHref}
               className="flex min-w-0 items-center gap-2.5"
-              aria-label={`INNOVA BRIDGE — ${meta.eyebrow}`}
+              aria-label={`INNOVA BRIDGE - ${meta.eyebrow}`}
             >
               <Image
                 src="/logo/logo-icon.webp"
-                alt="Icône INNOVA BRIDGE — pont et Afrique"
+                alt="Icône INNOVA BRIDGE - pont et Afrique"
                 width={538}
                 height={382}
                 priority

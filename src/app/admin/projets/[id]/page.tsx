@@ -3,6 +3,7 @@ import { auth } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import PageHeader from "@/components/admin/PageHeader";
 import ProjectAdminForm from "@/components/forms/ProjectAdminForm";
+import AttachmentList from "@/components/projects/AttachmentList";
 
 const visibilityLabel: Record<string, string> = {
   PRIVATE: "Privé (équipe uniquement)",
@@ -18,7 +19,13 @@ export default async function AdminProjectPage({ params }: { params: Promise<{ i
   const { id } = await params;
   const project = await prisma.project.findUnique({
     where: { id },
-    include: { owner: true, fields: true, consents: true, assignedStaff: true },
+    include: {
+      owner: true,
+      fields: true,
+      consents: true,
+      assignedStaff: true,
+      attachments: { orderBy: { createdAt: "asc" } },
+    },
   });
   if (!project) notFound();
 
@@ -60,13 +67,12 @@ export default async function AdminProjectPage({ params }: { params: Promise<{ i
 
       <section className="rounded-xl border border-brand-gray bg-white p-5">
         <h2 className="font-heading font-bold text-brand-deep">Pièces jointes</h2>
-        <p className="mt-1 text-sm text-slate-500">Les fichiers téléversés sont stockés hors racine publique et téléchargés via une route sécurisée.</p>
-        <Attachments projectId={project.id} />
+        <p className="mt-1 text-sm text-slate-500">
+          Les fichiers téléversés sont stockés hors racine publique et téléchargés via une route
+          sécurisée. Seuls l&apos;administrateur et le porteur du projet peuvent les ouvrir.
+        </p>
+        <AttachmentList projectId={project.id} attachments={project.attachments} />
       </section>
     </div>
   );
-}
-
-function Attachments({ projectId }: { projectId: string }) {
-  return <p className="mt-2 text-sm text-slate-600">Pièces jointes du projet {projectId} : consulter les fichiers référencés dans la soumission.</p>;
 }

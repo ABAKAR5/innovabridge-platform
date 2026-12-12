@@ -5,6 +5,8 @@ import { saveUploadedFiles } from "@/lib/upload";
 import bcrypt from "bcryptjs";
 import crypto from "crypto";
 import { logAudit } from "@/lib/audit";
+import { createAccountToken } from "@/lib/account-token";
+import { sendMail } from "@/lib/mail";
 
 const schema = z.object({
   ownerName: z.string().min(2).max(120),
@@ -46,8 +48,10 @@ export async function POST(req: NextRequest) {
     }
 
     // Find or create user (guest founder)
+    let isNewUser = false;
     let user = await prisma.user.findUnique({ where: { email: parsed.ownerEmail } });
     if (!user) {
+      isNewUser = true;
       const passwordHash = await bcrypt.hash(crypto.randomUUID(), 10);
       user = await prisma.user.create({
         data: {
@@ -112,13 +116,49 @@ export async function POST(req: NextRequest) {
       });
     }
 
-    // Save files (metadata only stored in internal notes for MVP)
+    // Save files and link them to the project so the admin (and the owner) can open them.
     if (files.length > 0) {
       const saved = await saveUploadedFiles(files);
-      await prisma.project.update({
-        where: { id: project.id },
-        data: { internalNotes: `Fichiers: ${saved.map((f) => f.filename).join(", ")}` },
+      await prisma.projectAttachment.createMany({
+        data: saved.map((file) => ({
+          projectId: project.id,
+          filename: file.filename,
+          originalName: file.originalName,
+          mimeType: file.mimeType,
+          size: file.size,
+        })),
       });
+    }
+
+    // A brand-new founder needs a way to define a password and reach /dashboard.
+    let activationUrl: string | undefined;
+    if (isNewUser) {
+      const { token } = await createAccountToken(
+        user.id,
+        "ACTIVATION",
+        7 * 24 * 60 * 60 * 1000
+      );
+      activationUrl = `${req.nextUrl.origin}/definir-mot-de-passe?token=${token}`;
+
+      try {
+        await sendMail({
+          to: user.email,
+          subject: "Activez votre espace porteur INNOVA BRIDGE",
+          text: [
+            `Bonjour ${user.fullName},`,
+            "",
+            `Votre projet « ${parsed.title} » a bien été reçu.`,
+            "Pour définir votre mot de passe et accéder à votre espace porteur, ouvrez ce lien :",
+            activationUrl,
+            "",
+            "Ce lien est valable 7 jours.",
+            "",
+            "INNOVA BRIDGE",
+          ].join("\n"),
+        });
+      } catch (mailError) {
+        console.error("[PROJECT] activation e-mail failed", mailError);
+      }
     }
 
     await logAudit({
@@ -126,9 +166,14 @@ export async function POST(req: NextRequest) {
       action: "PROJECT_SUBMITTED",
       entityType: "Project",
       entityId: project.id,
+      details: isNewUser ? "Compte porteur créé, activation requise" : null,
     });
 
-    return NextResponse.json({ ok: true, projectId: project.id });
+    return NextResponse.json({
+      ok: true,
+      projectId: project.id,
+      ...(activationUrl ? { activationUrl } : {}),
+    });
   } catch (err) {
     if (err instanceof z.ZodError) {
       return NextResponse.json({ error: "Données invalides" }, { status: 400 });

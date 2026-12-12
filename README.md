@@ -1,4 +1,5 @@
-# INNOVA BRIDGE — Plateforme web
+<<<<<<< HEAD
+# INNOVA BRIDGE - Plateforme web
 
 Plateforme officielle d'INNOVA BRIDGE, Abéché (Tchad). Slogan : « Connecting Ideas to Opportunities ».
 
@@ -109,3 +110,6 @@ Voir `A_COMPLETER.md`.
 ## Licence
 
 Propriétaire — INNOVA BRIDGE. Tous droits réservés.
+=======
+# innovabridge-platform
+>>>>>>> d621eecd0c8be1415a4c007caf760a1625359a40

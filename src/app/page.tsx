@@ -6,7 +6,7 @@ import PublicIcon from "@/components/public/PublicIcon";
 export const dynamic = "force-dynamic";
 
 export const metadata = {
-  title: "INNOVA BRIDGE — Des idées d'ici, des opportunités sans frontières",
+  title: "INNOVA BRIDGE -  Des idées d'ici, des opportunités sans frontières",
   description:
     "INNOVA BRIDGE accueille, structure et connecte les porteurs de projets d'Abéché et du Tchad aux compétences, aux partenaires et aux financeurs.",
 };
@@ -205,10 +205,6 @@ export default async function HomePage() {
 
         <div className="relative mx-auto grid max-w-7xl gap-12 px-4 py-14 lg:grid-cols-[1.08fr_0.92fr] lg:items-center lg:gap-16 lg:py-20">
           <div>
-            <p className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-3 py-1 text-[11px] font-bold uppercase tracking-[0.18em] text-brand-yellow">
-              <span className="h-1.5 w-1.5 rounded-full bg-brand-yellow" />
-              Plateforme d'accompagnement · Abéché, Tchad
-            </p>
             <h1 className="mt-6 font-heading text-4xl font-extrabold leading-[1.05] tracking-tight sm:text-5xl lg:text-[3.65rem]" style={{ color: "white" }}>
               Des idées d'ici.
               <br />

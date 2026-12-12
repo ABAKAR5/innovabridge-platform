@@ -94,7 +94,7 @@ export default async function OpportunitiesPage() {
               Les appels à projets, concours et formations sont publiés ici dès qu'ils sont confirmés.
               Vous en connaissez un qui mérite d'être partagé ?
             </p>
-            <Link href="/contact" className="mt-6 inline-flex items-center gap-2 rounded-full bg-brand-deep px-5 py-2.5 text-sm font-bold text-white hover:bg-brand-turquoise">
+            <Link href="/proposer-une-opportunite" className="mt-6 inline-flex items-center gap-2 rounded-full bg-brand-deep px-5 py-2.5 text-sm font-bold text-white hover:bg-brand-turquoise">
               Proposer une opportunité
               <PublicIcon name="arrow" className="h-4 w-4" />
             </Link>
@@ -205,8 +205,8 @@ export default async function OpportunitiesPage() {
               </p>
             </div>
           </div>
-          <Link href="/contact" className="inline-flex w-fit shrink-0 items-center gap-2 rounded-full bg-brand-deep px-5 py-2.5 text-sm font-bold text-white transition hover:bg-brand-turquoise">
-            Nous écrire
+          <Link href="/proposer-une-opportunite" className="inline-flex w-fit shrink-0 items-center gap-2 rounded-full bg-brand-deep px-5 py-2.5 text-sm font-bold text-white transition hover:bg-brand-turquoise">
+            Proposer une opportunité
             <PublicIcon name="arrow" className="h-4 w-4" />
           </Link>
         </div>

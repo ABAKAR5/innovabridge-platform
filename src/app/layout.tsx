@@ -23,11 +23,11 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  title: "INNOVA BRIDGE — Connecting Ideas to Opportunities",
+  title: "INNOVA BRIDGE- Connecting Ideas to Opportunities",
   description:
     "INNOVA BRIDGE accueille, analyse, accompagne et met en relation porteurs d'idées, inventeurs, entrepreneurs, entreprises, investisseurs et institutions à Abéché, Tchad.",
   openGraph: {
-    title: "INNOVA BRIDGE — Connecting Ideas to Opportunities",
+    title: "INNOVA BRIDGE -  Connecting Ideas to Opportunities",
     description:
       "Plateforme d'accompagnement et de mise en relation pour porteurs de projets à Abéché, Tchad.",
     type: "website",

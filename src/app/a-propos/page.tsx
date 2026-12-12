@@ -3,7 +3,7 @@ import Link from "next/link";
 import PublicIcon from "@/components/public/PublicIcon";
 
 export const metadata = {
-  title: "À propos — INNOVA BRIDGE",
+  title: "À propos - INNOVA BRIDGE",
   description:
     "INNOVA BRIDGE est né à Abéché pour combler un vide : des idées à fort potentiel sans accompagnement, sans réseau et sans accès aux financements.",
 };

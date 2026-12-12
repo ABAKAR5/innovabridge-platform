@@ -111,6 +111,7 @@ model User {
   staffedProjects   Project[] @relation("StaffProjects")
   organizations     Organization[]
   auditLogs         AuditLog[]
+  accountTokens     AccountToken[]
 
   @@index([role])
   @@index([email])
@@ -153,6 +154,7 @@ model Project {
   fields           ProjectField[]
   consents         Consent[]
   introductions    Introduction[]
+  attachments      ProjectAttachment[]
 
   @@index([ownerId])
   @@index([status])
@@ -248,6 +250,8 @@ model Opportunity {
   deadline    DateTime?
   link        String?
   isPublished Boolean         @default(false)
+  submittedByName    String?
+  submittedByContact String?
   createdAt   DateTime        @default(now())
 
   @@index([isPublished])
@@ -292,4 +296,38 @@ model KpiManual {
   proofNote      String?
   updatedAt      DateTime @updatedAt
   updatedBy      String?
+}
+
+enum AccountTokenType {
+  ACTIVATION
+  PASSWORD_RESET
+}
+
+model AccountToken {
+  id        String           @id @default(cuid())
+  userId    String
+  tokenHash String           @unique
+  type      AccountTokenType
+  expiresAt DateTime
+  usedAt    DateTime?
+  createdAt DateTime         @default(now())
+
+  user      User             @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@index([expiresAt])
+}
+
+model ProjectAttachment {
+  id           String   @id @default(cuid())
+  projectId    String
+  filename     String
+  originalName String
+  mimeType     String
+  size         Int
+  createdAt    DateTime @default(now())
+
+  project      Project  @relation(fields: [projectId], references: [id], onDelete: Cascade)
+
+  @@index([projectId])
 }
