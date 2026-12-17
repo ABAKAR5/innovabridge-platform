@@ -3,7 +3,7 @@ import { poles } from "@/lib/poles";
 import PublicIcon from "@/components/public/PublicIcon";
 
 export const metadata = {
-  title: "Nos pôles — INNOVA BRIDGE",
+  title: "Nos pôles - INNOVA BRIDGE",
   description:
     "Six pôles complémentaires pour couvrir les besoins réels d'un projet : incubation, investissement, partenariats, laboratoire, académie et événements.",
 };
@@ -24,10 +24,6 @@ export default function PolesPage() {
         <div aria-hidden className="absolute -right-24 -top-24 h-80 w-80 rounded-full border border-white/10" />
 
         <div className="relative mx-auto max-w-7xl px-4 py-14 lg:py-20">
-          <p className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-3 py-1 text-[11px] font-bold uppercase tracking-[0.18em] text-brand-yellow">
-            <span className="h-1.5 w-1.5 rounded-full bg-brand-yellow" />
-            Nos pôles
-          </p>
           <div className="mt-6 grid gap-6 lg:grid-cols-[1.15fr_0.85fr] lg:items-end">
             <h1 className="max-w-2xl font-heading text-4xl font-extrabold leading-[1.06] tracking-tight sm:text-5xl lg:text-6xl" style={{ color: "white" }}>
               Six pôles.

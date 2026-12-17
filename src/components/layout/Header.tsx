@@ -21,7 +21,6 @@ export default function Header() {
     { href: "/opportunites", label: t("opportunities") },
     { href: "/weekly", label: t("weekly") },
     { href: "/contact", label: t("contact") },
-    { href: "/connexion", label: t("login") },
   ];
 
   return (

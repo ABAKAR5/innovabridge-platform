@@ -31,10 +31,6 @@ export default function ContactPage() {
           <div aria-hidden className="absolute -right-24 top-24 h-72 w-72 rounded-full border border-white/10" />
 
           <div className="relative max-w-md">
-            <p className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-3 py-1 text-[11px] font-bold uppercase tracking-[0.18em] text-brand-yellow">
-              <span className="h-1.5 w-1.5 rounded-full bg-brand-yellow" />
-              Contact
-            </p>
             <h1 className="mt-5 font-heading text-3xl font-extrabold leading-[1.08] tracking-tight sm:text-4xl lg:text-5xl" style={{ color: "white" }}>
               Parlons de ce que vous construisez.
             </h1>

@@ -208,10 +208,6 @@ export default async function WeeklyPage() {
 
         <div className="relative mx-auto grid max-w-7xl gap-12 px-4 py-14 lg:grid-cols-[1.05fr_0.95fr] lg:items-center lg:gap-16 lg:py-20">
           <div>
-            <p className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-3 py-1 text-[11px] font-bold uppercase tracking-[0.2em] text-brand-yellow">
-              <span className="h-1.5 w-1.5 rounded-full bg-brand-yellow" />
-              INNOVA BRIDGE WEEKLY
-            </p>
             <h1 className="mt-5 max-w-2xl font-heading text-4xl font-extrabold leading-[1.08] tracking-tight sm:text-5xl lg:text-6xl" style={{ color: "white" }}>
               Le samedi, les idées trouvent leur pont.
             </h1>

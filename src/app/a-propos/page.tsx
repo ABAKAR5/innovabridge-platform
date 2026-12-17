@@ -48,10 +48,6 @@ export default function AboutPage() {
         <div aria-hidden className="absolute inset-0 bg-[radial-gradient(circle_at_80%_20%,rgba(14,159,142,0.35),transparent_45%)]" />
 
         <div className="relative mx-auto flex min-h-[420px] max-w-7xl flex-col justify-end px-4 py-14 lg:min-h-[500px] lg:py-20">
-          <p className="inline-flex w-fit items-center gap-2 rounded-full border border-white/20 bg-white/5 px-3 py-1 text-[11px] font-bold uppercase tracking-[0.18em] text-brand-yellow">
-            <span className="h-1.5 w-1.5 rounded-full bg-brand-yellow" />
-            Qui sommes-nous
-          </p>
           <h1 className="mt-5 max-w-3xl font-heading text-3xl font-extrabold leading-[1.08] tracking-tight sm:text-5xl lg:text-6xl" style={{ color: "white" }}>
             Un pont entre les idées et les moyens de les réaliser.
           </h1>

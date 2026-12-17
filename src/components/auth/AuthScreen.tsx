@@ -12,8 +12,10 @@ type Props = {
   panelKicker?: string;
   panelTitle?: string;
   panelText?: React.ReactNode;
+  panelPoints?: string[];
   className?: string;
   showHomeLink?: boolean;
+  showBrandMark?: boolean;
   children: React.ReactNode;
   footer?: React.ReactNode;
 };
@@ -25,8 +27,10 @@ export default function AuthScreen({
   panelKicker = "Espace membre",
   panelTitle = "Vos projets, vos échanges, vos prochaines étapes.",
   panelText = "Un seul espace pour suivre l'avancement, retrouver les documents partagés et préparer les rencontres.",
+  panelPoints,
   className = "min-h-screen",
   showHomeLink = true,
+  showBrandMark = true,
   children,
   footer,
 }: Props) {
@@ -48,17 +52,21 @@ export default function AuthScreen({
         <div aria-hidden className="pointer-events-none absolute -bottom-20 left-10 h-56 w-56 rounded-full border-[28px] border-brand-turquoise/10" />
 
         <div className="relative flex items-center gap-3">
-          <Image
-            src="/logo/logo-white-lockup.png"
-            alt="Logo INNOVA BRIDGE"
-            width={538}
-            height={382}
-            className="h-11 w-auto shrink-0 object-contain"
-            priority
-          />
-          <span className="font-heading font-bold tracking-wide">
-            INNOVA <span className="text-brand-turquoise">BRIDGE</span>
-          </span>
+          {showBrandMark && (
+            <>
+              <Image
+                src="/logo/logo-white-lockup.png"
+                alt="Logo INNOVA BRIDGE"
+                width={538}
+                height={382}
+                className="h-11 w-auto shrink-0 object-contain"
+                priority
+              />
+              <span className="font-heading font-bold tracking-wide">
+                INNOVA <span className="text-brand-turquoise">BRIDGE</span>
+              </span>
+            </>
+          )}
         </div>
 
         <div className="relative mt-10 max-w-sm md:mt-0">
@@ -70,6 +78,30 @@ export default function AuthScreen({
             {panelTitle}
           </h2>
           <p className="mt-3 text-sm leading-relaxed text-white/60">{panelText}</p>
+
+          {panelPoints && panelPoints.length > 0 && (
+            <ul className="mt-4 space-y-2">
+              {panelPoints.map((point) => (
+                <li key={point} className="flex items-start gap-2 text-xs text-white/70">
+                  <span className="mt-0.5 flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-brand-turquoise/20 text-brand-turquoise">
+                    <svg
+                      aria-hidden
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth={3}
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      className="h-2.5 w-2.5"
+                    >
+                      <path d="m5 12 4.5 4.5L19 7" />
+                    </svg>
+                  </span>
+                  {point}
+                </li>
+              ))}
+            </ul>
+          )}
 
           <div className="mt-5 flex items-start gap-3 rounded-xl border border-white/15 bg-white/5 p-4 text-sm text-white/75">
             <PublicIcon name="shield" className="mt-0.5 h-5 w-5 shrink-0 text-brand-turquoise" />
@@ -157,32 +189,67 @@ export function PasswordInput({
   placeholder = "Mot de passe",
   minLength,
   required = true,
+  id,
+  autoComplete = "current-password",
 }: {
   value: string;
   onChange: (value: string) => void;
   placeholder?: string;
   minLength?: number;
   required?: boolean;
+  id?: string;
+  autoComplete?: string;
 }) {
   const [show, setShow] = useState(false);
   return (
     <div className="relative">
       <input
+        id={id}
         type={show ? "text" : "password"}
         value={value}
         onChange={(e) => onChange(e.target.value)}
         placeholder={placeholder}
         minLength={minLength}
         required={required}
+        autoComplete={autoComplete}
         className={`${authInputClass} pr-12`}
       />
       <button
         type="button"
         onClick={() => setShow((v) => !v)}
-        className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-500 hover:text-brand-deep"
+        className="absolute right-2.5 top-1/2 -translate-y-1/2 rounded-md p-1 text-slate-400 transition hover:bg-slate-100 hover:text-brand-deep"
         aria-label={show ? "Masquer le mot de passe" : "Afficher le mot de passe"}
       >
-        {show ? "🙈" : "👁"}
+        {show ? (
+          <svg
+            aria-hidden
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth={1.7}
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            className="h-5 w-5"
+          >
+            <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z" />
+            <circle cx="12" cy="12" r="3" />
+            <path d="m3 3 18 18" />
+          </svg>
+        ) : (
+          <svg
+            aria-hidden
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth={1.7}
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            className="h-5 w-5"
+          >
+            <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z" />
+            <circle cx="12" cy="12" r="3" />
+          </svg>
+        )}
       </button>
     </div>
   );

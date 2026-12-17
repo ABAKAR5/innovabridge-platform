@@ -44,7 +44,13 @@ type Crumb = { href: string; label: string };
 
 function adminCrumbs(pathname: string): Crumb[] {
   if (pathname === "/admin") {
-    return [{ href: "/admin", label: adminSections["/admin"] }];
+    // On the overview the workspace name doubles as the page parent, so the
+    // breadcrumb reads "Administration / Vue d'ensemble" instead of repeating
+    // the page title on its own.
+    return [
+      { href: "/admin", label: "Administration" },
+      { href: "/admin", label: adminSections["/admin"] },
+    ];
   }
 
   // Inside the admin area, "Accueil" must stay in the admin workspace instead

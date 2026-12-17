@@ -5,26 +5,44 @@ import PageHeader from "@/components/admin/PageHeader";
 import UserAdmin from "@/components/admin/UserAdmin";
 import CreateUserForm from "@/components/forms/CreateUserForm";
 
-export default async function AdminUsersPage({ searchParams }: { searchParams: Promise<{ q?: string }> }) {
+export default async function AdminUsersPage() {
   const session = await auth();
   const role = (session?.user as { role?: string } | undefined)?.role;
   if (!session || role !== "ADMIN") redirect("/admin/login");
-  const { q } = await searchParams;
+
+  const currentUserId = (session.user as { id?: string }).id ?? null;
 
   const users = await prisma.user.findMany({
-    where: q ? { OR: [{ fullName: { contains: q, mode: "insensitive" } }, { email: { contains: q, mode: "insensitive" } }] } : {},
-    orderBy: { createdAt: "desc" },
+    orderBy: [{ role: "desc" }, { createdAt: "desc" }],
+    include: {
+      _count: { select: { projects: true, organizations: true } },
+    },
   });
 
   return (
-    <div>
-      <PageHeader title="Utilisateurs & Rôles" subtitle="Recherche, activation/désactivation et gestion des rôles." />
-      <div className="grid gap-6 lg:grid-cols-3">
-        <div className="lg:col-span-2">
-          <UserAdmin users={users.map((u) => ({ id: u.id, fullName: u.fullName, email: u.email, role: u.role, isActive: u.isActive, createdAt: u.createdAt.toISOString() }))} />
-        </div>
-        <CreateUserForm />
-      </div>
+    <div className="space-y-6">
+      <PageHeader
+        title="Utilisateurs & Rôles"
+        subtitle="Consultez les comptes, modifiez leurs informations et gérez les rôles et accès à la plateforme."
+      />
+
+      <CreateUserForm />
+
+      <UserAdmin
+        currentUserId={currentUserId}
+        users={users.map((user) => ({
+          id: user.id,
+          fullName: user.fullName,
+          email: user.email,
+          phone: user.phone,
+          role: user.role,
+          isActive: user.isActive,
+          createdAt: user.createdAt.toISOString(),
+          updatedAt: user.updatedAt.toISOString(),
+          projectsCount: user._count.projects,
+          organizationsCount: user._count.organizations,
+        }))}
+      />
     </div>
   );
 }

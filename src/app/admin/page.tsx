@@ -1,4 +1,5 @@
 import { redirect } from "next/navigation";
+import Link from "next/link";
 import { auth } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import PageHeader from "@/components/admin/PageHeader";
@@ -31,7 +32,7 @@ export default async function AdminOverviewPage() {
     unreadMessages,
     nextEvent,
     recentApplications,
-    pendingIntroductions,
+    pendingIntroductionsCount,
     kpi,
   ] = await Promise.all([
     prisma.project.count(),
@@ -47,16 +48,18 @@ export default async function AdminOverviewPage() {
       include: { _count: { select: { registrations: true } } },
     }),
     prisma.project.findMany({
-      include: { owner: true },
+      select: {
+        id: true,
+        title: true,
+        domain: true,
+        assignedPole: true,
+        status: true,
+        createdAt: true,
+      },
       orderBy: { createdAt: "desc" },
       take: 5,
     }),
-    prisma.introduction.findMany({
-      where: { status: "REQUESTED" },
-      include: { project: true, organization: true },
-      orderBy: { createdAt: "desc" },
-      take: 5,
-    }),
+    prisma.introduction.count({ where: { status: "REQUESTED" } }),
     prisma.kpiManual.findFirst(),
   ]);
 
@@ -66,10 +69,19 @@ export default async function AdminOverviewPage() {
         title="Vue d'ensemble"
         subtitle="Pilotez l'activité d'INNOVA BRIDGE en un coup d'œil."
         action={
-          <span className="inline-flex items-center gap-2 rounded-full border border-brand-turquoise/20 bg-brand-turquoise/5 px-3 py-1.5 text-xs font-semibold text-brand-turquoise">
-            <span className="h-1.5 w-1.5 rounded-full bg-brand-turquoise" aria-hidden />
-            Données en direct
-          </span>
+          <div className="flex flex-wrap items-center gap-2">
+            <span className="inline-flex items-center gap-2 rounded-full border border-brand-turquoise/20 bg-brand-turquoise/5 px-3 py-1.5 text-xs font-semibold text-brand-turquoise">
+              <span className="h-1.5 w-1.5 rounded-full bg-brand-turquoise" aria-hidden />
+              Données en direct
+            </span>
+            <Link
+              href="/admin/evenements"
+              className="inline-flex items-center gap-1.5 rounded-full bg-brand-yellow px-4 py-2 text-sm font-bold text-brand-deep shadow-sm transition hover:brightness-95"
+            >
+              <span aria-hidden className="text-base leading-none">+</span>
+              Nouvel événement WEEKLY
+            </Link>
+          </div>
         }
       />
 
@@ -93,18 +105,12 @@ export default async function AdminOverviewPage() {
         recentApplications={recentApplications.map((project) => ({
           id: project.id,
           title: project.title,
-          owner: project.owner.fullName,
           domain: project.domain,
+          pole: project.assignedPole,
           status: project.status,
           createdAt: project.createdAt.toISOString(),
         }))}
-        pendingIntroductions={pendingIntroductions.map((intro) => ({
-          id: intro.id,
-          projectTitle: intro.project.title,
-          orgName: intro.organization.name,
-          reason: intro.reason,
-          createdAt: intro.createdAt.toISOString(),
-        }))}
+        pendingIntroductionsCount={pendingIntroductionsCount}
         kpi={
           kpi
             ? {

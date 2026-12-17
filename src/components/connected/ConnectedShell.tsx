@@ -179,7 +179,8 @@ export default function ConnectedShell({
             <div className="hidden items-center gap-2 sm:flex">
               <Link
                 href={section === "admin" ? "/admin/profil" : homeHref}
-                className="max-w-[150px] truncate text-sm font-semibold text-brand-deep hover:text-brand-turquoise"
+                title={name}
+                className="max-w-[180px] truncate text-sm font-semibold text-brand-deep hover:text-brand-turquoise xl:max-w-none"
               >
                 {name}
               </Link>
